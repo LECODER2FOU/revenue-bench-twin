@@ -1,0 +1,14 @@
+name: shell-agent
+install_cmd: "true"
+run_cmd: >-
+  python3 /bundle/shell-agent/run_agent.py "{problem_statement_path}" "{task_id}"
+  --model "{model}"
+final_output: /logs/shell-agent
+
+secrets:
+  OPENAI_API_KEY: modal-model-key
+
+defaults:
+  model:
+    type: str
+    required: true
