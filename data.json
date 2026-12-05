@@ -2,6 +2,7 @@
   "dataset": "ghali/revbench-twins@3",
   "judge": "GLM 5.4",
   "runs": {"glm": "423bd25b", "kimi": "d8074e76", "deepseek": "6be6028e"},
+  "glm_passed_tasks": ["plan-ai-downsizing-renewal-briefing-done"],
   "tasks": [
     {"id": "briefing-done", "slug": "plan-ai-downsizing-renewal-briefing-done", "glm": 0.72, "kimi": null, "deepseek": null, "note": "Critical items passed", "status": "passed"},
     {"id": "briefing-friday", "slug": "plan-ai-downsizing-renewal-briefing-friday", "glm": 0.63, "kimi": null, "deepseek": null, "note": "A critical item failed · reward 0", "status": "critical"},
