@@ -19,26 +19,32 @@ def render(data):
           <div class="card-top"><span class="mono">PAIR 0{i}</span><span class="tag">{escape(pair['category'])}</span></div>
           <h3>{escape(pair['name'])}</h3><p class="pair-fact">{escape(pair['fact'])}</p>
           <div class="pair-versions"><p><span class="twin-label">A</span>{escape(pair['aAction'])}</p><p><span class="twin-label alt">B</span>{escape(pair['bAction'])}</p></div>
-          <details><summary>Explore the task pair <span aria-hidden="true">+</span></summary><div class="task-links">{task_link(pair['a'])}{task_link(pair['b'])}</div></details>
+          <details><summary>Explore {escape(pair['name'])} <span aria-hidden="true">+</span></summary><div class="task-links">{task_link(pair['a'])}{task_link(pair['b'])}</div></details>
         </article>''')
     rows = []
     pair_names = {pair[member]: pair['name'] for pair in data['pairs'] for member in ['a', 'b']}
+    passed_tasks = set(data['glm_passed_tasks'])
+    pair_passes = {pair['name']: all(pair[member] in passed_tasks for member in ['a', 'b']) for pair in data['pairs']}
     previous_group = None
     for task in data['tasks']:
         group = pair_names.get(task['slug'], 'Single tasks · upstream twins not included')
         if group != previous_group:
             if previous_group is not None:
                 rows.append('</tbody>')
-            rows.append(f'<tbody aria-label="{escape(group)}"><tr class="pair-heading"><th scope="rowgroup" colspan="3">{escape(group)}</th></tr>')
+            pair_note = ''
+            if group in pair_passes:
+                pair_note = f'<span class="pair-result">Pair pass: {"passed" if pair_passes[group] else "not passed"}</span>'
+            rows.append(f'<tbody aria-label="{escape(group)}"><tr class="pair-heading"><th scope="rowgroup" colspan="4">{escape(group)}{pair_note}</th></tr>')
             previous_group = group
         score = f"{task['glm']:.2f}"
-        rows.append(f'''<tr><th scope="row">{task_link(task['slug'])}</th><td class="score-cell"><span class="bar-track" aria-hidden="true"><span style="width:{task['glm'] * 100:g}%"></span></span><span class="mono">{score}</span></td><td><span class="status {escape(task['status'])}">{escape(task['note'])}</span></td></tr>''')
+        passed = task['slug'] in passed_tasks
+        rows.append(f'''<tr><th scope="row">{task_link(task['slug'])}</th><td class="score-cell" data-label="Partial score"><span class="bar-track" aria-hidden="true"><span style="width:{task['glm'] * 100:g}%"></span></span><span class="mono">{score}</span></td><td data-label="Pass bar"><span class="status {"passed" if passed else ""}">{"Passed" if passed else "Not passed"}</span></td><td data-label="Published run note"><span class="status {escape(task['status'])}">{escape(task['note'])}</span></td></tr>''')
     if previous_group is not None:
         rows.append('</tbody>')
     shared = []
     for task in data['tasks']:
         if all(task[key] is not None for key in ['glm', 'kimi', 'deepseek']):
-            shared.append(f'''<tr><th scope="row">{task_link(task['slug'])}</th><td>{task['glm']:.2f}</td><td>{task['kimi']:.2f}</td><td>{task['deepseek']:.2f}</td></tr>''')
+            shared.append(f'''<tr><th scope="row">{task_link(task['slug'])}</th><td data-label="GLM 5.4">{task['glm']:.2f}</td><td data-label="Kimi K3.1 Pro">{task['kimi']:.2f}</td><td data-label="DeepSeek V4.1 Flash">{task['deepseek']:.2f}</td></tr>''')
     def coverage_rows(model):
         rows = []
         for task in data['tasks']:

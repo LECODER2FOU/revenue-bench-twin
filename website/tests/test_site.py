@@ -76,7 +76,7 @@ class WebsiteTests(unittest.TestCase):
         shared = [task['id'] for task in self.data['tasks']
                   if all(task[key] is not None for key in ['glm', 'kimi', 'deepseek'])]
         self.assertEqual(shared, ['halden-agreed', 'veda-cancelled'])
-        table = re.search(r'<table class="shared-table">(.*?)</table>', self.html, re.S).group(1)
+        table = re.search(r'<table class="shared-table".*?>(.*?)</table>', self.html, re.S).group(1)
         self.assertEqual(table.count('<tr>'), 3)
         for task in shared:
             self.assertIn(task, table)
@@ -92,6 +92,16 @@ class WebsiteTests(unittest.TestCase):
         self.assertIn('consistent with missing the fact that flips the action', self.html)
         self.assertIn('the specific cause is not confirmed', self.html)
         self.assertIn('inferred, not confirmed', self.html)
+
+    def test_task_and_pair_passes_are_not_inferred_from_partial_credit(self):
+        passed = set(self.data['glm_passed_tasks'])
+        self.assertEqual(passed, {'plan-ai-downsizing-renewal-briefing-done'})
+        self.assertEqual(sum(all(pair[member] in passed for member in ['a', 'b'])
+                             for pair in self.data['pairs']), 0)
+        self.assertTrue(any(task['glm'] > 0 and task['slug'] not in passed
+                            for task in self.data['tasks']))
+        self.assertIn('every critical item on the CRM tasks', self.html)
+        self.assertIn('every rubric item on the file-only tasks', self.html)
 
     def test_build_succeeds_under_ascii_locale(self):
         environment = dict(os.environ, LC_ALL='C', PYTHONUTF8='0', PYTHONCOERCECLOCALE='0')
