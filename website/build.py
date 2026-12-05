@@ -29,12 +29,14 @@ def render(data):
     for task in data['tasks']:
         if all(task[key] is not None for key in ['glm', 'kimi', 'deepseek']):
             shared.append(f'''<tr><th scope="row">{escape(task['id'])}</th><td>{task['glm']:.2f}</td><td>{task['kimi']:.2f}</td><td>{task['deepseek']:.2f}</td></tr>''')
-    coverage = []
-    for task in data['tasks']:
-        score = 'not measured' if task['kimi'] is None else f"{task['kimi']:.2f}"
-        coverage.append(f'<li><span>{escape(task["id"])}</span><span class="{"unmeasured" if task["kimi"] is None else ""}">{score}</span></li>')
+    def coverage_rows(model):
+        rows = []
+        for task in data['tasks']:
+            score = 'not measured' if task[model] is None else f"{task[model]:.2f}"
+            rows.append(f'<li><span>{escape(task["id"])}</span><span class="{"unmeasured" if task[model] is None else ""}">{score}</span></li>')
+        return ''.join(rows)
     source = (ROOT / 'index.template.html').read_text(encoding='utf-8')
-    for key, value in {'TASK_CARDS': ''.join(cards), 'GLM_ROWS': ''.join(rows), 'SHARED_ROWS': ''.join(shared), 'COVERAGE_ROWS': ''.join(coverage)}.items():
+    for key, value in {'TASK_CARDS': ''.join(cards), 'GLM_ROWS': ''.join(rows), 'SHARED_ROWS': ''.join(shared), 'COVERAGE_ROWS': coverage_rows('kimi'), 'DEEPSEEK_ROWS': coverage_rows('deepseek')}.items():
         source = source.replace('{{' + key + '}}', value)
     if '{{' in source:
         raise ValueError('Unfilled template placeholder')

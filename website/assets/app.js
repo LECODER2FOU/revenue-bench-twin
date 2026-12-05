@@ -52,6 +52,8 @@
     }
   });
 
+  selector.disabled = false;
+
   var navLinks = document.querySelectorAll('nav a');
   if ('IntersectionObserver' in window) {
     var observer = new IntersectionObserver(function (entries) {

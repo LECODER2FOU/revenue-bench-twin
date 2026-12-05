@@ -59,7 +59,15 @@ class WebsiteTests(unittest.TestCase):
         self.assertEqual([len(measured[key]) for key in measured], [10, 3, 2])
         self.assertTrue(all(task['kimi'] > 0 for task in measured['kimi']))
         self.assertTrue(all(task['deepseek'] > 0 for task in measured['deepseek']))
-        self.assertEqual(self.html.count('class="unmeasured">not measured'), 7)
+        kimi = re.search(r'<ul id="coverage-list".*?>(.*?)</ul>', self.html, re.S).group(1)
+        self.assertEqual(kimi.count('class="unmeasured">not measured'), 7)
+
+    def test_no_javascript_coverage_is_model_specific(self):
+        self.assertIn('<select id="coverage-model" disabled>', self.html)
+        deepseek = re.search(r'<ul id="deepseek-coverage".*?>(.*?)</ul>', self.html, re.S).group(1)
+        self.assertEqual(deepseek.count('class="unmeasured">not measured'), 8)
+        self.assertIn('<span>halden-agreed</span><span class="">0.44</span>', deepseek)
+        self.assertIn('<span>veda-cancelled</span><span class="">0.42</span>', deepseek)
 
     def test_only_two_shared_tasks_are_compared(self):
         shared = [task['id'] for task in self.data['tasks']
