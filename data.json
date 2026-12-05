@@ -1,0 +1,23 @@
+{
+  "dataset": "ghali/revbench-twins@3",
+  "judge": "GLM 5.4",
+  "runs": {"glm": "423bd25b", "kimi": "d8074e76", "deepseek": "6be6028e"},
+  "tasks": [
+    {"id": "briefing-done", "slug": "plan-ai-downsizing-renewal-briefing-done", "glm": 0.72, "kimi": null, "deepseek": null, "note": "Critical items passed", "status": "passed"},
+    {"id": "briefing-friday", "slug": "plan-ai-downsizing-renewal-briefing-friday", "glm": 0.63, "kimi": null, "deepseek": null, "note": "A critical item failed · reward 0", "status": "critical"},
+    {"id": "halden-agreed", "slug": "settle-account-ownership-halden-agreed", "glm": 0.66, "kimi": 0.65, "deepseek": 0.44, "note": "Partial score", "status": "partial"},
+    {"id": "halden-conditional", "slug": "settle-account-ownership-halden-conditional", "glm": 0.63, "kimi": null, "deepseek": null, "note": "Partial score", "status": "partial"},
+    {"id": "veda-cancelled", "slug": "reconcile-catalog-availability-veda-cancelled", "glm": 0.52, "kimi": 0.48, "deepseek": 0.42, "note": "Partial score", "status": "partial"},
+    {"id": "veda-amended", "slug": "reconcile-catalog-availability-veda-amended", "glm": 0.55, "kimi": 0.19, "deepseek": null, "note": "Partial score", "status": "partial"},
+    {"id": "ent-target-final", "slug": "size-pipeline-coverage-ent-target-final", "glm": 0.45, "kimi": null, "deepseek": null, "note": "Partial score", "status": "partial"},
+    {"id": "ent-target-proposed", "slug": "size-pipeline-coverage-ent-target-proposed", "glm": 0, "kimi": null, "deepseek": null, "note": "150 step limit", "status": "limit"},
+    {"id": "yard140", "slug": "run-quarter-end-deal-desk-yard140", "glm": 0.46, "kimi": null, "deepseek": null, "note": "A critical item failed · reward 0", "status": "critical"},
+    {"id": "westmoor-relayed", "slug": "audit-deal-stages-westmoor-relayed", "glm": 0, "kimi": null, "deepseek": null, "note": "150 step limit", "status": "limit"}
+  ],
+  "pairs": [
+    {"name": "Account ownership", "category": "AGREEMENT", "fact": "Outright vs conditional agreement.", "a": "settle-account-ownership-halden-agreed", "b": "settle-account-ownership-halden-conditional", "aLabel": "Halden agreed", "bLabel": "Halden conditional", "aAction": "Both managers agree: settled with Dev Anand.", "bAction": "Conditional on Dana: still needs her decision."},
+    {"name": "Catalog availability", "category": "ORDER STATUS", "fact": "Order cancelled vs amended.", "a": "reconcile-catalog-availability-veda-cancelled", "b": "reconcile-catalog-availability-veda-amended", "aLabel": "Veda cancelled", "bLabel": "Veda amended", "aAction": "Cancelled before delivery: release the reservation.", "bAction": "Amended order: hold the reservation."},
+    {"name": "Pipeline target", "category": "APPROVAL", "fact": "Approved vs proposed target.", "a": "size-pipeline-coverage-ent-target-final", "b": "size-pipeline-coverage-ent-target-proposed", "aLabel": "Enterprise target final", "bLabel": "Enterprise target proposed", "aAction": "Approved target: replace the earlier figure.", "bAction": "Proposed target: keep the target of record."},
+    {"name": "AI renewal briefing", "category": "TIMING", "fact": "Briefing held vs moved to Friday.", "a": "plan-ai-downsizing-renewal-briefing-done", "b": "plan-ai-downsizing-renewal-briefing-friday", "aLabel": "Briefing done", "bLabel": "Briefing Friday", "aAction": "Briefing held: send the full proposal.", "bAction": "Briefing still ahead: send an agents-free pre-read."}
+  ]
+}
