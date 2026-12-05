@@ -36,7 +36,19 @@ All items passed on 0 of 10 tasks. Critical items passed on 1 of 10. Mean partia
 | run-quarter-end-deal-desk-yard140 | 0 (early stop) | 0 (partial 0.37) |
 | plan-ai-downsizing-renewal-briefing-done / -friday | not measured | not measured |
 
-## DeepSeek V4.1 Flash, run 2332aa57 (early agent, dataset @2): 4 valid tasks
+## DeepSeek V4.1 Flash, run 6be6028e (final agent, dataset @3, GLM 5.4 judge): 2 of 10 tasks measured
+
+All 10 tasks finished with no error lines.
+
+| Task | Score | Note |
+|---|---|---|
+| settle-account-ownership-halden-agreed | 0.44 | 48 steps |
+| reconcile-catalog-availability-veda-cancelled | 0.42 | 53 steps |
+| audit-deal-stages-westmoor-relayed | 0 | hit the 150 step limit |
+
+Not measured: the other 7 tasks (`settle-account-ownership-halden-conditional`, `reconcile-catalog-availability-veda-amended`, `size-pipeline-coverage-ent-target-final`, and `size-pipeline-coverage-ent-target-proposed` each 0; `plan-ai-downsizing-renewal-briefing-done` soft 0.037, `run-quarter-end-deal-desk-yard140` soft 0.0588, and `plan-ai-downsizing-renewal-briefing-friday` soft 0.0339 — all no-deliverable values). None has a "finished after N steps" line and all 7 were graded within 16 seconds of each other about 31 minutes after the run started. That pattern points to a time limit cutting the agent off before it wrote files; this is inferred from timestamps and is not confirmed.
+
+## Earlier DeepSeek V4.1 Flash run 2332aa57 (early agent, dataset @2): 4 valid tasks
 
 | Task | Score |
 |---|---|
@@ -70,6 +82,8 @@ Cause, from the transcripts: the agent parsed Kimi's tool-call markup whenever a
 
 Other tasks not measured: the agent could not parse Kimi tool-call markup. Run f1105c29 is unusable for the same reason.
 
+With the final agent, GLM has 10 of 10 tasks measured, Kimi 3, and DeepSeek 2. The two tasks all three completed are `settle-account-ownership-halden-agreed` (GLM 0.66, Kimi 0.65, DeepSeek 0.44) and `reconcile-catalog-availability-veda-cancelled` (GLM 0.52, Kimi 0.48, DeepSeek 0.42); no averages should be compared.
+
 ## Limitations
 
 - Only GLM has a clean full run. No model ranking is supported yet.
@@ -80,3 +94,4 @@ Other tasks not measured: the agent could not parse Kimi tool-call markup. Run f
 - RevenueBench grades with GPT-5.5, so partial scores here are not comparable with its published numbers.
 - 4 complete twin pairs (halden, veda, ent-target, briefing). `yard140` and `westmoor-relayed` are single members whose twins are the upstream RevenueBench originals, not included here.
 - The agent does not call models through their native tool-calling interface and does not trim Kimi's history; fixing that is the next step for a fair Kimi run.
+- The final-agent DeepSeek run may have hit a time limit that cut the agent off before it wrote files; this is inferred from grading timestamps and is not confirmed.
