@@ -22,6 +22,7 @@
   var cached;
   selector.addEventListener('change', async function () {
     var selected = selector.value;
+    document.getElementById('kimi-coverage-note').hidden = selected !== 'kimi';
     try {
       if (!cached) {
         var response = await fetch('data.json');
