@@ -44,13 +44,13 @@ def render(data):
 
 
 def main():
-    data = json.loads((ROOT / 'data.json').read_text())
+    data = json.loads((ROOT / 'data.json').read_text(encoding='utf-8'))
     dist = ROOT / 'dist'
     dist.mkdir(exist_ok=True)
     (dist / 'index.html').write_text(render(data), encoding='utf-8')
     shutil.copytree(ROOT / 'assets', dist / 'assets', dirs_exist_ok=True)
     shutil.copyfile(ROOT / 'data.json', dist / 'data.json')
-    print(f'Built RevenueBench Twins: {len(data["tasks"])} tasks, {len(data["pairs"])} complete pairs → {dist}')
+    print(f'Built RevenueBench Twins: {len(data["tasks"])} tasks, {len(data["pairs"])} complete pairs -> {dist}')
 
 
 if __name__ == '__main__':

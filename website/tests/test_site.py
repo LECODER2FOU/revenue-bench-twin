@@ -2,8 +2,11 @@
 import importlib.util
 from html.parser import HTMLParser
 import json
+import os
 from pathlib import Path
 import re
+import subprocess
+import sys
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,7 +37,7 @@ class Page(HTMLParser):
 class WebsiteTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.data = json.loads((ROOT / 'data.json').read_text())
+        cls.data = json.loads((ROOT / 'data.json').read_text(encoding='utf-8'))
         cls.html = build.render(cls.data)
         cls.page = Page()
         cls.page.feed(cls.html)
@@ -79,7 +82,7 @@ class WebsiteTests(unittest.TestCase):
             self.assertIn(task, table)
 
     def test_glm_partial_scores_match_source_results(self):
-        source = (ROOT.parent / 'RESULTS.md').read_text()
+        source = (ROOT.parent / 'RESULTS.md').read_text(encoding='utf-8')
         for task in self.data['tasks']:
             row = next(line for line in source.splitlines() if line.startswith('| ' + task['slug'] + ' |'))
             partial = float(row.split('|')[2].strip())
@@ -89,6 +92,14 @@ class WebsiteTests(unittest.TestCase):
         self.assertIn('consistent with missing the fact that flips the action', self.html)
         self.assertIn('the specific cause is not confirmed', self.html)
         self.assertIn('inferred, not confirmed', self.html)
+
+    def test_build_succeeds_under_ascii_locale(self):
+        environment = dict(os.environ, LC_ALL='C', PYTHONUTF8='0', PYTHONCOERCECLOCALE='0')
+        result = subprocess.run([sys.executable, str(ROOT / 'build.py')],
+                                env=environment, capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr.decode('utf-8', errors='replace'))
+        rendered = (ROOT / 'dist' / 'index.html').read_text(encoding='utf-8')
+        self.assertIn('A critical item failed · reward 0', rendered)
 
 
 if __name__ == '__main__':
