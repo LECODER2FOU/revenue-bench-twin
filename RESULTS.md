@@ -47,7 +47,21 @@ All items passed on 0 of 10 tasks. Critical items passed on 1 of 10. Mean partia
 
 Other tasks not measured: the agent could not parse DeepSeek tool-call markup (2 tasks), the GLM judge returned unparsable JSON (3 tasks), and the agent crashed on a non-UTF-8 byte (1 task). Run 01793eda is unusable for the same agent reasons.
 
-## Kimi K3.1 Pro, run 89a3553f (early agent, dataset @2): 2 valid tasks
+## Kimi K3.1 Pro, run d8074e76 (final agent, dataset @3, GLM 5.4 judge): 3 of 10 tasks measured
+
+| Task | Score | Note |
+|---|---|---|
+| settle-account-ownership-halden-agreed | 0.65 | 22 steps |
+| reconcile-catalog-availability-veda-cancelled | 0.48 | 41 steps |
+| reconcile-catalog-availability-veda-amended | 0.19 | hit the 150 step limit with partial work |
+
+Not measured (150 step limit, no deliverable written): `run-quarter-end-deal-desk-yard140`, `plan-ai-downsizing-renewal-briefing-done`, `plan-ai-downsizing-renewal-briefing-friday`, `size-pipeline-coverage-ent-target-final`, `size-pipeline-coverage-ent-target-proposed`, and `audit-deal-stages-westmoor-relayed`.
+
+Not measured (agent crash): `settle-account-ownership-halden-conditional`. The conversation reached 1,045,512 input tokens, over Kimi's 1,048,576 limit with the completion added.
+
+Cause, from the transcripts: the agent parsed Kimi's tool-call markup whenever a command was present. After a few turns Kimi sent prose with no command, or an empty call (`argument key="command" type="string" type="string"` with nothing in it), and repeated the same reply to the step limit. This is a mismatch between Kimi's native tool-call format and the agent's plain-text command format, so these 7 tasks say nothing about Kimi's sales reasoning. Kimi is 3 of 10 tasks measured and its average must not be compared with GLM's.
+
+## Earlier Kimi K3.1 Pro run 89a3553f (early agent, dataset @2): 2 valid tasks
 
 | Task | Score |
 |---|---|
@@ -65,3 +79,4 @@ Other tasks not measured: the agent could not parse Kimi tool-call markup. Run f
 - Per-item grades were not inspected, so whether a model missed the decisive twin fact is not confirmed.
 - RevenueBench grades with GPT-5.5, so partial scores here are not comparable with its published numbers.
 - 4 complete twin pairs (halden, veda, ent-target, briefing). `yard140` and `westmoor-relayed` are single members whose twins are the upstream RevenueBench originals, not included here.
+- The agent does not call models through their native tool-calling interface and does not trim Kimi's history; fixing that is the next step for a fair Kimi run.
