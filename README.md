@@ -7,6 +7,7 @@ Twin-pair B2B sales benchmark tasks built on RevenueBench, with the Valkyrie `sh
 - `tasks/` — the 10 published Valkyrie task folders.
 - `shell-agent/` — the final custom shell-looping agent (`contract.yaml` and `run_agent.py`).
 - `RESULTS.md` — the early results write-up, kept as originally written.
+- `website/` — the RevenueBench Twins site; build with `python3 website/build.py` and serve with `python3 -m http.server 3001 --directory website/dist` (see `website/README.md`).
 
 The benchmark has 4 complete twin pairs:
 
