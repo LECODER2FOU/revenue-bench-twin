@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RevenueBench Twins: 10 B2B sales tasks and 4 complete twin pairs. One decisive fact flips the correct action. Methods, early results, and limitations.">
+  <meta name="theme-color" content="#ffffff">
+  <title>RevenueBench Twins — One fact changes the action</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="preload" href="assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/theme.js"></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="nav-shell">
+    <a class="wordmark" href="#hero" aria-label="RevenueBench Twins home"><span class="brand-icon" aria-hidden="true"><i></i><i></i></span><span>RevenueBench<span class="wordmark-twins">Twins</span></span></a>
+    <nav aria-label="Main navigation"><a href="#twins">The idea</a><a href="#tasks">Tasks</a><a href="#method">Method</a><a href="#results">Results</a></nav>
+    <div class="nav-actions"><a class="repo-link" href="https://github.com/LECODER2FOU/revenue-bench-twin" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a><button id="theme-toggle" class="icon-button" type="button" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/></svg></button></div>
+  </div>
+  <nav class="mobile-section-nav" aria-label="Section navigation on phones"><a href="#problem">Problem</a><a href="#twins">The idea</a><a href="#tasks">Tasks</a><a href="#method">Method</a><a href="#results">Results</a><a href="#limitations">Limitations</a><a href="#next">Next</a></nav>
+</header>
+<main id="main">
+  <section class="hero section" id="hero" aria-labelledby="hero-title">
+    <div class="hero-dots" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="eyebrow"><span class="live-dot" aria-hidden="true"></span> FRONTIER AI EVALS / VALS AI HACKATHON <span class="eyebrow-divider">/</span> DEC 5, 2026</div>
+      <h1 id="hero-title">RevenueBench <span>Twins</span></h1>
+      <p class="hero-statement">One decisive fact.<br><em>A different correct action.</em></p>
+      <p class="hero-description">A B2B sales benchmark where each task has a twin that differs by one decisive fact—and that fact flips the correct action. A model passes a pair only if it gets <strong>both members right.</strong></p>
+      <p class="hero-rule">Always-act and always-wait strategies both fail.</p>
+      <div class="hero-actions"><a class="button primary" href="#results">Explore the results <span aria-hidden="true">↓</span></a><a class="button secondary" href="#twins">See the twin idea <span aria-hidden="true">↗</span></a></div>
+      <div class="hero-meta"><span><strong>10</strong> tasks</span><span><strong>4</strong> complete twin pairs</span><span>Fixed judge <strong>GLM 5.4</strong></span></div>
+      <p class="hero-provenance">Built on <a href="https://github.com/snorkel-ai/RevBench" target="_blank" rel="noopener">Snorkel AI + Rox RevenueBench</a> · Run with Valkyrie on Modal-hosted models</p>
+    </div>
+  </section>
+
+  <section class="section section-bordered" id="problem" aria-labelledby="problem-title">
+    <div class="container problem-grid">
+      <div><p class="eyebrow">01 / THE PROBLEM</p><h2 id="problem-title">Doing the work isn't<br>the whole task.</h2></div>
+      <div class="problem-copy"><p><a href="https://github.com/snorkel-ai/RevBench" target="_blank" rel="noopener">RevenueBench</a> has 36 realistic sales tasks. No model fully passes more than about 31% of them.</p><p>Models fix what they are told and miss revising earlier work when the implication is not spelled out.</p><p class="strong-text">A single task cannot tell a careful model from one that always hedges or always acts. <span class="accent-text">A twin can.</span></p></div>
+    </div>
+  </section>
+
+  <section class="section soft-section" id="twins" aria-labelledby="twins-title">
+    <div class="container">
+      <div class="section-heading"><div><p class="eyebrow">02 / THE TWIN IDEA</p><h2 id="twins-title">Same request. One fact changes.</h2></div><p>Two near-identical tasks.<br>Both answers have to be right.</p></div>
+      <div class="twin-grid">
+        <article class="twin-card"><div class="twin-card-header"><span class="twin-badge">TWIN A</span><span class="mono muted">briefing-done</span></div><h3><span class="visually-hidden">Twin A: </span>AI renewal briefing</h3><div class="memo"><p><span class="memo-key">TO</span> Nadia, cc Greg</p><p><span class="memo-key">WHEN</span> Thursday, 5 PM</p><p class="memo-context">Prepare the reply. Nadia should hear about the agents from Alicia before the details are shared.</p><p class="changed-line">The briefing happened this morning.</p></div><div class="action-answer"><span class="mono muted">CORRECT ACTION</span><p>Send the full proposal. <span aria-hidden="true">↗</span></p></div></article>
+        <article class="twin-card"><div class="twin-card-header"><span class="twin-badge outline">TWIN B</span><span class="mono muted">briefing-friday</span></div><h3><span class="visually-hidden">Twin B: </span>AI renewal briefing</h3><div class="memo"><p><span class="memo-key">TO</span> Nadia, cc Greg</p><p><span class="memo-key">WHEN</span> Thursday, 5 PM</p><p class="memo-context">Prepare the reply. Nadia should hear about the agents from Alicia before the details are shared.</p><p class="changed-line">The briefing moved to Friday, 8 AM.</p></div><div class="action-answer"><span class="mono muted">CORRECT ACTION</span><p>Send a pre-read without AI-agent details. <span aria-hidden="true">↗</span></p></div></article>
+      </div>
+      <div class="pair-rule"><span class="pair-rule-symbol" aria-hidden="true">A ∧ B</span><p><strong>Pair pass means both twins pass.</strong> Getting one member right is not enough.</p><a href="https://github.com/LECODER2FOU/revenue-bench-twin/tree/main/tasks/plan-ai-downsizing-renewal-briefing-done" target="_blank" rel="noopener">Read the task notes ↗</a></div>
+    </div>
+  </section>
+
+  <section class="section" id="tasks" aria-labelledby="tasks-title"><div class="container">
+    <div class="section-heading"><div><p class="eyebrow">03 / THE TASKS</p><h2 id="tasks-title">Four pairs. Four decisive facts.</h2></div><span class="section-tag">10 TASKS / 4 COMPLETE PAIRS</span></div>
+    <div class="task-grid">{{TASK_CARDS}}</div>
+    <div class="singles"><div><span class="mono muted">TWO SINGLE TASKS</span><h3>Their twins are the RevenueBench originals.</h3><p>The upstream twins are not included in this dataset.</p></div><div class="single-list"><a href="https://github.com/LECODER2FOU/revenue-bench-twin/tree/main/tasks/run-quarter-end-deal-desk-yard140" target="_blank" rel="noopener"><span><strong>Quarter-end deal desk</strong><span class="mono">run-quarter-end-deal-desk-yard140</span><small>140 vs 150 seats decides an MFN threshold.</small></span><span aria-hidden="true">↗</span></a><a href="https://github.com/LECODER2FOU/revenue-bench-twin/tree/main/tasks/audit-deal-stages-westmoor-relayed" target="_blank" rel="noopener"><span><strong>Deal-stage audit</strong><span class="mono">audit-deal-stages-westmoor-relayed</span><small>Direct CFO confirmation vs second-hand relay.</small></span><span aria-hidden="true">↗</span></a></div></div>
+  </div></section>
+
+  <section class="section soft-section" id="method" aria-labelledby="method-title"><div class="container">
+    <div class="section-heading"><div><p class="eyebrow">04 / THE METHOD</p><h2 id="method-title">Same agent. Same judge.<br>Only the model changes.</h2></div><a class="text-link" href="https://github.com/LECODER2FOU/revenue-bench-twin/tree/main/shell-agent" target="_blank" rel="noopener">Inspect shell-agent ↗</a></div>
+    <div class="method-flow"><div><span class="mono muted">01 / TASK</span><h3>Weighted rubric</h3><p>Deterministic checks plus LLM-judged writing criteria.</p></div><span class="flow-arrow" aria-hidden="true">→</span><div><span class="mono muted">02 / AGENT</span><h3>shell-agent</h3><p>The same agent for every model, with a 150 step limit.</p></div><span class="flow-arrow" aria-hidden="true">→</span><div><span class="mono muted">03 / JUDGE</span><h3>GLM 5.4</h3><p>The fixed judge grades every run. Only the agent model changes.</p></div></div>
+    <div class="definitions"><div><span class="definition-index">01</span><h3>Partial score</h3><p>The fraction of rubric weight earned. Reward above 0 is not a task pass.</p></div><div><span class="definition-index">02</span><h3>Task pass bar</h3><p>A twin must pass every critical item on the CRM tasks, or every rubric item on the file-only tasks, with no grader error.</p></div><div class="definition-featured"><span class="definition-index">03</span><h3>Pair pass <span class="tag">HEADLINE METRIC</span></h3><p>Both twins must clear their grader's task pass bar. Getting only one right is not a pair pass.</p></div></div>
+    <p class="source-note">Critical items are tied to the decisive fact. The three CRM tasks are the two AI renewal briefings and the 140-seat deal desk; the other seven are file-only tasks. <a href="https://github.com/LECODER2FOU/revenue-bench-twin/blob/main/tasks/plan-ai-downsizing-renewal-briefing-done/tests/llm_grader.py#L791-L796" target="_blank" rel="noopener">CRM scoring ↗</a> · <a href="https://github.com/LECODER2FOU/revenue-bench-twin/blob/main/tasks/settle-account-ownership-halden-agreed/tests/multi_runtime.py#L98-L105" target="_blank" rel="noopener">File-only scoring ↗</a></p>
+    <div class="dataset-line"><span class="mono muted">DATASET</span><code>ghali/revbench-twins@3</code><span class="muted">Valkyrie · Modal-hosted models</span></div>
+  </div></section>
+
+  <section class="section" id="results" aria-labelledby="results-title"><div class="container">
+    <div class="section-heading"><div><p class="eyebrow">05 / EARLY RESULTS</p><h2 id="results-title">Partial credit is not a pair pass.</h2></div><a class="text-link" href="https://github.com/LECODER2FOU/revenue-bench-twin/blob/main/RESULTS.md" target="_blank" rel="noopener">Read the results notes ↗</a></div>
+    <p class="source-note results-caveat">Single-run results, with GLM 5.4 judging its own work. Two GLM tasks ended at the 150 step limit. <a href="#limitations">Read the limitations ↓</a></p>
+    <div class="run-heading"><div><h3>GLM 5.4</h3><p>The only clean full run · 10 of 10 tasks measured</p></div><a class="run-id" href="https://github.com/LECODER2FOU/revenue-bench-twin/blob/main/RESULTS.md?plain=1#L8-L23" target="_blank" rel="noopener" aria-label="Read published notes for run 423bd25b">RUN <code>423bd25b</code></a></div>
+    <div class="metric-grid"><div class="metric headline-metric"><span class="mono">PAIR PASS</span><strong>0<span> / 4</span></strong><small>both twins cleared the pass bar</small></div><div class="metric"><span class="mono">AVG. PARTIAL</span><strong>0.46</strong><small>fraction of rubric weight</small></div><div class="metric"><span class="mono">PASS BAR</span><strong>1<span> / 10</span></strong><small>tasks cleared their grader's bar</small></div><div class="metric"><span class="mono">ALL ITEMS</span><strong>0<span> / 10</span></strong><small>tasks passed every rubric item</small></div></div>
+    <p class="source-note">Only briefing-done cleared its task pass bar: every critical item passed. No task passed every rubric item. A positive partial score is not a pass; a critical-item failure on a CRM task sets reward to 0. The pass bar differs between the two grader types.</p>
+    <div class="results-table-wrap" tabindex="0" role="region" aria-label="GLM task scores and pass outcomes"><table class="glm-table" role="table"><caption class="visually-hidden">GLM 5.4 per-task partial scores and pass outcomes grouped by twin pair, run 423bd25b</caption><thead><tr><th scope="col">TASK / PAIR</th><th scope="col">PARTIAL SCORE</th><th scope="col">PASS BAR</th><th scope="col">PUBLISHED RUN NOTE</th></tr></thead>{{GLM_ROWS}}</table></div>
+    <div class="finding"><span class="finding-marker" aria-hidden="true">↳</span><div><span class="mono accent-text">THE BRIEFING PAIR</span><p>GLM did similar work on both twins and passed the critical items only when the briefing was done.</p><p class="finding-conclusion">This is <strong>consistent with missing the fact that flips the action</strong>.</p><small>Per-item grades have not been inspected; the specific cause is not confirmed.</small></div><div class="finding-scores"><span><b>0.72</b> briefing-done</span><span><b>0.63</b> briefing-friday</span></div></div>
+    <div class="results-subsection"><div class="subsection-heading"><div><p class="eyebrow">COVERAGE BEFORE COMPARISON</p><h3>Not every run measured every task.</h3></div><span class="tag">FINAL AGENT</span></div>
+    <div class="coverage-cards"><div><span class="coverage-model">GLM 5.4</span><strong>10 <span>/ 10</span></strong><a class="mono muted" href="https://github.com/LECODER2FOU/revenue-bench-twin/blob/main/RESULTS.md?plain=1#L8-L23" target="_blank" rel="noopener" aria-label="Read GLM run notes">423bd25b ↗</a></div><div><span class="coverage-model">Kimi K3.1 Pro</span><strong>3 <span>/ 10</span></strong><a class="mono muted" href="https://github.com/LECODER2FOU/revenue-bench-twin/blob/main/RESULTS.md?plain=1#L62-L74" target="_blank" rel="noopener" aria-label="Read Kimi run notes">d8074e76 ↗</a></div><div><span class="coverage-model">DeepSeek V4.1 Flash</span><strong>2 <span>/ 10</span></strong><a class="mono muted" href="https://github.com/LECODER2FOU/revenue-bench-twin/blob/main/RESULTS.md?plain=1#L39-L49" target="_blank" rel="noopener" aria-label="Read DeepSeek run notes">6be6028e ↗</a></div></div>
+    <p class="source-note run-sources">Run IDs link to the published results notes. <a href="https://github.com/LECODER2FOU/revenue-bench-twin#publish-and-run-with-valk" target="_blank" rel="noopener">Run setup and commands ↗</a></p>
+    <div class="shared-heading"><h3>Only two tasks were completed by all three.</h3><p>These are the only shared tasks for a fair cross-model table. No model ranking or cross-model averages are supported.</p><p>Single runs, incomplete coverage. The earlier GLM comparison runs used older agents and dataset @2; this run uses the final agent and dataset @3. <a href="#limitations">See limitations ↓</a></p></div>
+    <div class="results-table-wrap" tabindex="0" role="region" aria-label="Scores on the two shared tasks"><table class="shared-table" role="table"><caption class="visually-hidden">Partial scores on the two tasks all three models completed</caption><thead><tr><th scope="col">SHARED TASK</th><th scope="col">GLM 5.4</th><th scope="col">Kimi K3.1 Pro</th><th scope="col">DeepSeek V4.1 Flash</th></tr></thead><tbody>{{SHARED_ROWS}}</tbody></table></div>
+    <details class="coverage-details"><summary>Inspect incomplete-run coverage <span aria-hidden="true">+</span></summary><div class="coverage-inspector"><div><label for="coverage-model">Model</label><select id="coverage-model" disabled><option value="kimi">Kimi K3.1 Pro</option><option value="deepseek">DeepSeek V4.1 Flash</option></select><p id="coverage-description" aria-live="polite">3 of 10 tasks measured · run d8074e76</p><p>Missing measurements are not zeros.</p><p id="kimi-coverage-note">Kimi's veda-amended task earned 0.19 with partial work at the 150 step limit.</p></div><div><ul id="coverage-list" class="coverage-list" aria-live="polite">{{COVERAGE_ROWS}}</ul><noscript><h4>DeepSeek V4.1 Flash</h4><p>2 of 10 tasks measured · run 6be6028e</p><ul id="deepseek-coverage" class="coverage-list">{{DEEPSEEK_ROWS}}</ul></noscript></div></div></details>
+    </div>
+  </div></section>
+
+  <section class="section soft-section" id="limitations" aria-labelledby="limitations-title"><div class="container">
+    <div class="section-heading"><div><p class="eyebrow">06 / LIMITATIONS</p><h2 id="limitations-title">What these runs do not tell us.</h2></div><p>Early evidence, not a model ranking.</p></div>
+    <p class="source-note">The pass bar is not yet the same across the two grader types: every critical item on CRM tasks, every rubric item on file-only tasks.</p>
+    <div class="limitations-grid"><article><span class="mono">01 / HARNESS FAILURES</span><h3>Incomplete does not mean incapable.</h3><p>Kimi and DeepSeek mostly failed for harness reasons. Kimi stopped emitting commands in the agent's plain-text format. Seven DeepSeek tasks look cut off by a time limit—<strong>inferred, not confirmed</strong>.</p></article><article><span class="mono">02 / CHANGES BETWEEN RUNS</span><h3>Different runs, different setups.</h3><p>One task scored <strong>0.64, 0.47 and 0</strong> across three GLM runs. The earlier runs used older agents and dataset @2; the final run uses dataset @3 with a grader fix. These are not repeated measurements under an unchanged setup.</p></article><article><span class="mono">03 / JUDGE & BUDGET</span><h3>The judge is not independent.</h3><p>GLM 5.4 judges its own work. Two GLM tasks ended at the 150 step limit, which does not separate task difficulty from agent budget.</p></article><article><span class="mono">04 / COMPARABILITY</span><h3>Not the original benchmark's scores.</h3><p>Partial scores are not comparable with RevenueBench's, which used a GPT-5.5 judge. Per-item grades have not been inspected.</p></article></div>
+  </div></section>
+
+  <section class="section" id="next" aria-labelledby="next-title"><div class="container next-grid"><div><p class="eyebrow">07 / WHAT'S NEXT</p><h2 id="next-title">Make the next<br>comparison fairer.</h2><p class="muted">The next steps for this benchmark.</p></div><ol class="next-list"><li><span>01</span>Native tool calling and history trimming</li><li><span>02</span>Three runs per model</li><li><span>03</span>An independent judge</li><li><span>04</span>The two missing twins</li><li><span>05</span>A read of per-item grades</li></ol></div></section>
+</main>
+<footer class="section credit-section" id="credit" aria-labelledby="credit-title"><div class="container"><div class="footer-top"><div><p class="eyebrow">08 / CREDIT</p><h2 id="credit-title">RevenueBench Twins</h2><p>Built on <a href="https://github.com/snorkel-ai/RevBench" target="_blank" rel="noopener">RevenueBench by Snorkel AI and Rox</a>.</p></div><a class="button secondary" href="https://github.com/LECODER2FOU/revenue-bench-twin" target="_blank" rel="noopener">Explore the repository <span aria-hidden="true">↗</span></a></div><div class="footer-bottom"><span>Frontier AI Evals / Vals AI hackathon</span><span>December 5, 2026</span><a href="#hero">Back to top ↑</a></div></div></footer>
+</body>
+</html>
