@@ -22,13 +22,23 @@ def render(data):
           <details><summary>Explore the task pair <span aria-hidden="true">+</span></summary><div class="task-links">{task_link(pair['a'])}{task_link(pair['b'])}</div></details>
         </article>''')
     rows = []
+    pair_names = {pair[member]: pair['name'] for pair in data['pairs'] for member in ['a', 'b']}
+    previous_group = None
     for task in data['tasks']:
+        group = pair_names.get(task['slug'], 'Single tasks · upstream twins not included')
+        if group != previous_group:
+            if previous_group is not None:
+                rows.append('</tbody>')
+            rows.append(f'<tbody aria-label="{escape(group)}"><tr class="pair-heading"><th scope="rowgroup" colspan="3">{escape(group)}</th></tr>')
+            previous_group = group
         score = f"{task['glm']:.2f}"
-        rows.append(f'''<tr><th scope="row">{task_link(task['slug'], task['id'])}</th><td class="score-cell"><span class="bar-track" aria-hidden="true"><span style="width:{task['glm'] * 100:g}%"></span></span><span class="mono">{score}</span></td><td><span class="status {escape(task['status'])}">{escape(task['note'])}</span></td></tr>''')
+        rows.append(f'''<tr><th scope="row">{task_link(task['slug'])}</th><td class="score-cell"><span class="bar-track" aria-hidden="true"><span style="width:{task['glm'] * 100:g}%"></span></span><span class="mono">{score}</span></td><td><span class="status {escape(task['status'])}">{escape(task['note'])}</span></td></tr>''')
+    if previous_group is not None:
+        rows.append('</tbody>')
     shared = []
     for task in data['tasks']:
         if all(task[key] is not None for key in ['glm', 'kimi', 'deepseek']):
-            shared.append(f'''<tr><th scope="row">{escape(task['id'])}</th><td>{task['glm']:.2f}</td><td>{task['kimi']:.2f}</td><td>{task['deepseek']:.2f}</td></tr>''')
+            shared.append(f'''<tr><th scope="row">{task_link(task['slug'])}</th><td>{task['glm']:.2f}</td><td>{task['kimi']:.2f}</td><td>{task['deepseek']:.2f}</td></tr>''')
     def coverage_rows(model):
         rows = []
         for task in data['tasks']:
